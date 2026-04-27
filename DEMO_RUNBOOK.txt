@@ -1,0 +1,27 @@
+SOAR-Lite Demo Runbook
+
+1. Confirm SSH is running:
+   sudo systemctl status ssh --no-pager
+
+2. Start SOAR-Lite service:
+   sudo systemctl restart soarlite.service
+
+3. Watch live service logs:
+   sudo journalctl -u soarlite.service -f --no-pager
+
+4. Generate SSH failed attempts:
+   ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no random@127.0.0.1
+
+5. Confirm incident creation:
+   ls -1t ~/soar-lite/data/incidents | head -n 1
+
+6. Inspect incident:
+   INC=$(ls -1t ~/soar-lite/data/incidents | head -n 1)
+   cat ~/soar-lite/data/incidents/$INC/incident.json
+
+7. Confirm evidence bundle:
+   ls -l ~/soar-lite/data/incidents/$INC
+   cat ~/soar-lite/data/incidents/$INC/evidence_sha256.txt
+
+8. Confirm metrics:
+   tail -n 5 ~/soar-lite/data/metrics.jsonl

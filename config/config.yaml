@@ -1,0 +1,18 @@
+log_source:
+  path: /var/log/auth.log
+
+storage:
+  base_dir: ./data
+
+safety:
+  action_allowlist_cidrs:
+    - "127.0.0.1/32"
+    - "192.168.xx.1/32"
+actions:
+  dry_run: true
+
+policies:
+  path: ./config/policies.yaml
+
+metrics:
+  path: ./data/metrics.jsonl

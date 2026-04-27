@@ -1,0 +1,10 @@
+﻿.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+data/incidents/
+data/state.json
+data/metrics.jsonl
+final_artifacts/

@@ -1,0 +1,19 @@
+[Unit]
+Description=SOAR-Lite for Linux (Policy-driven)
+After=network.target ssh.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/deva/soar-lite
+ExecStart=/home/devang/soar-lite/.venv/bin/python /home/devang/soar-lite/soarlite.py --config /home/devang/soar-lite/config/config.yaml
+Restart=on-failure
+RestartSec=2
+User=devang
+Group=devang
+
+# Optional: safer defaults
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

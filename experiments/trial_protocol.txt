@@ -1,0 +1,20 @@
+Research Trial Protocol
+
+Policies:
+- P_T2_W120
+- P_T5_W60
+- P_T8_W30
+
+Benign trial:
+- 1 to 2 failed SSH password attempts only
+- expected: no incident under stricter policies
+
+Attack trial:
+- P_T2_W120: 3 failed attempts quickly
+- P_T5_W60: 6 failed attempts quickly
+- P_T8_W30: 9 failed attempts quickly
+- expected: incident trigger
+
+Trials per policy:
+- 3 benign
+- 3 attack

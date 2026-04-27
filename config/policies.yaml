@@ -1,0 +1,36 @@
+policies:
+  - id: P_T2_W120
+    enabled: false
+    description: "Research: threshold=2 window=120"
+    match:
+      event_type: ssh_failed_password_burst
+      threshold: 2
+      window_seconds: 120
+      cooldown_seconds: 300
+    actions:
+      - evidence_bundle
+      - write_incident
+
+  - id: P_T5_W60
+    enabled: true
+    description: "Research: threshold=5 window=60"
+    match:
+      event_type: ssh_failed_password_burst
+      threshold: 5
+      window_seconds: 60
+      cooldown_seconds: 300
+    actions:
+      - evidence_bundle
+      - write_incident
+
+  - id: P_T8_W30
+    enabled: false
+    description: "Research: threshold=8 window=30"
+    match:
+      event_type: ssh_failed_password_burst
+      threshold: 8
+      window_seconds: 30
+      cooldown_seconds: 300
+    actions:
+      - evidence_bundle
+      - write_incident

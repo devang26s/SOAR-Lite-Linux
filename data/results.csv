@@ -1,0 +1,4 @@
+policy_id,threshold,window_seconds,benign_trials,benign_triggers,false_positive_rate,attack_trials,attack_triggers,median_attack_detect_latency_ms
+P_T2_W120,2,120,1,1,1.0,1,1,3991
+P_T5_W60,5,60,1,1,1.0,1,1,17593
+P_T8_W30,8,30,1,1,1.0,2,2,27472.5
